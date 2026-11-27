@@ -110,6 +110,12 @@ export async function renderGame(app, id) {
       box.innerHTML = `<h3>Jouw voortgang</h3><div class="prog-grid"><div><b>${dn}/32</b><small>Levels af</small></div><div><b>${gm}</b><small>Stenen verzameld</small></div></div>`;
       return;
     }
+    if (g.id === 'longteun') {
+      const dn = Object.keys(d.done || {}).length;
+      const mv = Object.values(d.done || {}).reduce((a, x) => a + (x.moves || 0), 0);
+      box.innerHTML = `<h3>Jouw voortgang</h3><div class="prog-grid"><div><b>${dn}/100</b><small>Levels af</small></div><div><b>${mv}</b><small>Zetten (beste per level)</small></div></div>`;
+      return;
+    }
     if (g.id === 'te-un-robber') {
       const dn = Object.keys(d.done || {}).length;
       const st = Object.values(d.done || {}).reduce((a, x) => a + (x.stars || 0), 0);

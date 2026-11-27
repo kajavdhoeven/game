@@ -96,6 +96,20 @@ export const DEFAULT_GAMES = [
     logo: '/assets/te-un-robber-logo.png', thumb: '/assets/te-un-robber.jpg', hero: '/assets/te-un-robber-hero.jpg', url: '/games/te-un-robber/',
     published: true, featured: false, created_at: '2025-10-01T00:00:00Z', plays: 0, likes: 0,
   },
+  {
+    id: 'longteun', title: 'LongTe-Un', category: 'puzzel', tags: [],
+    tagline: 'Laat de kabouterslang glijden en bedek elk vakje: 100 levels!',
+    description: 'De slang van Te-Un glijdt altijd door tot hij tegen een muur of zijn eigen lijf botst. Bedek elk vakje van het veld om het level te winnen. 100 levels in tien werelden, van het Kabouterbos tot de Goudberg, en elk level is lastiger dan het vorige. Speel ze allemaal uit en verdien de LongTe-Un-badge als profielfoto.',
+    controls: [
+      ['Pijltjes of W A S D', 'De slang laten glijden'],
+      ['Vegen of tikken', 'Op een telefoon: veeg of tik naast de kop'],
+      ['Z', 'Een zet terug'],
+      ['R', 'Level opnieuw'],
+      ['H', 'Hint'],
+    ],
+    logo: '/assets/longteun-logo.png', thumb: '/assets/longteun.jpg', hero: '/assets/longteun-hero.jpg', url: '/games/longteun/',
+    published: true, featured: false, created_at: '2025-11-27T00:00:00Z', plays: 0, likes: 0,
+  },
 ];
 
 export const genreName = (id) => {

@@ -67,6 +67,7 @@ export function avatarSVG(kind = 'teun') {
   if (kind === 'diamant') return diamantAvatar();
   if (kind === 'zonnebril') return zonnebrilAvatar();
   if (kind === 'dief') return diefAvatar();
+  if (kind === 'longteun') return slangAvatar();
   if (kind === 'goudvape') return goudVapeAvatar();
   if (kind === 'tovenaar') return tovenaarAvatar();
   if (kind === 'tikker') return tikkerAvatar();
@@ -253,6 +254,21 @@ function diefAvatar() {
 </svg>`;
 }
 
+// LongTe-Un: de kabouterslang met rode muts en zonnebril, op een gouden badge
+function slangAvatar() {
+  return `<svg class="avsvg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LongTe-Un badge">
+<defs><linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a8a4a"/><stop offset="1" stop-color="#0f2f18"/></linearGradient>
+<radialGradient id="sgd" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff2a8"/><stop offset=".6" stop-color="#ffc21c"/><stop offset="1" stop-color="#b87a08"/></radialGradient></defs>
+<rect width="100" height="100" fill="url(#sbg)"/>
+<circle cx="50" cy="52" r="40" fill="url(#sgd)" stroke="#5a3a04" stroke-width="3"/><circle cx="50" cy="52" r="32" fill="#1d4a2a" stroke="#5a3a04" stroke-width="2.5"/>
+<path d="M22 60 Q27 42 41 47 Q53 52 51 62 Q50 73 63 71 Q75 68 77 52" fill="none" stroke="#14451e" stroke-width="12" stroke-linecap="round"/>
+<path d="M22 60 Q27 42 41 47 Q53 52 51 62 Q50 73 63 71 Q75 68 77 52" fill="none" stroke="#4cba4a" stroke-width="8" stroke-linecap="round"/>
+<path d="M22 60 Q27 42 41 47 Q53 52 51 62 Q50 73 63 71 Q75 68 77 52" fill="none" stroke="#97e36a" stroke-width="3" stroke-linecap="round" transform="translate(0 -1.5)"/>
+<circle cx="77" cy="47" r="9" fill="#5ed04e" stroke="#14451e" stroke-width="3"/><rect x="71" y="43" width="12" height="5" rx="2" fill="#10141c"/>
+<path d="M69 41 Q76 20 87 27 Q84 35 86 41Z" fill="#e8402e" stroke="#4a0a08" stroke-width="2"/><circle cx="87" cy="27" r="3.4" fill="#fff"/>
+<path d="M36 88 h28 v9 h-28z" fill="#d7191f" stroke="#5a0a0c" stroke-width="2"/><text x="50" y="95.5" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="8" fill="#fff">100</text></svg>`;
+}
+
 // Te-Un Racer: motorhelm met klep en bril
 function racerAvatar() {
   return `<svg class="avsvg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Te-Un Racer">
@@ -279,6 +295,7 @@ export const AVATARS = [
   { id: 'slider', name: 'Schuif-Te-Un', desc: 'Te-Un als schuifpuzzel, met een paar verkeerd geschoven vakjes', unlock: { game: 'te-un-puzzel', how: 'Maak alle 4 de levels van de schuifpuzzel in Te-Un Puzzel af', check: (d) => [1, 2, 3, 4].every((n) => d.slide && d.slide[n]) } },
   { id: 'racer', name: 'Te-Un Racer', desc: 'Te-Un met motorhelm', unlock: { game: 'te-un-x3m', how: 'Haal 3 sterren op alle 25 levels van Te-Un X3M', check: (d) => Array.from({ length: 25 }, (_, i) => i + 1).every((n) => (d.stars && d.stars[n]) >= 3) } },
   { id: 'dief', name: 'Te-Un de dief', desc: 'Te-Un met zonnebril en een zak vol geld', unlock: { game: 'te-un-robber', how: 'Haal alle 25 levels van Te-Un the Robber', check: (d) => Array.from({ length: 25 }, (_, i) => i + 1).every((n) => d.done && d.done[n]) } },
+  { id: 'longteun', name: 'LongTe-Un-kampioen', desc: 'De kabouterslang op een gouden badge', unlock: { game: 'longteun', how: 'Speel alle 100 levels van LongTe-Un uit', check: (d) => Array.from({ length: 100 }, (_, i) => i + 1).every((n) => d.done && d.done[n]) } },
   { id: 'goudvape', name: 'Te-Un met gouden vape', desc: 'Te-Un met een gouden vape in zijn mond', unlock: { game: 'te-un-x3m', how: 'Koop de gouden vape in de garage van Te-Un X3M', check: (d) => !!d.dev || !!(d.owned && d.owned.vape) } },
   { id: 'ultragoud', name: 'Ultra Goud Plus Pro Te-Un', desc: 'Een gouden standbeeld van Te-Un', unlock: { game: 'all', games: ['te-un-puzzel', 'te-un-x3m', 'te-un-drive', 'vuur-water'], how: 'Voltooi alle levels van alle games: Te-Un Puzzel (ook de schuifpuzzel), X3M, Drive en VuurTe-Un & WaterTe-Un', check: (all) => {
     const r = (n) => Array.from({ length: n }, (_, i) => i + 1);

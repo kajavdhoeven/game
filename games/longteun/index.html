@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1d4a2a">
+  <meta name="description" content="LongTe-Un: laat de kabouterslang van Te-Un glijden tot hij ergens tegenaan botst en bedek elk vakje. 100 levels, elk lastiger dan het vorige.">
+  <title>LongTe-Un</title>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="menu" class="screen">
+    <h1 class="title"><img id="logo" src="/assets/longteun-logo.png" alt="LongTe-Un" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'fallback',textContent:'LongTe-Un'}))"></h1>
+    <p class="sub">Laat de slang glijden tot hij ergens tegenaan botst. Bedek elk vakje en win!</p>
+    <div class="row"><button id="mPlay" class="big">Spelen</button><button id="mBadge" class="small" hidden>🏅 Badge</button></div>
+    <p id="progress" class="progress"></p>
+    <div id="worlds" class="worlds"></div>
+  </main>
+
+  <section id="play" class="screen playscr" hidden>
+    <header id="hud">
+      <button id="back" class="mini" aria-label="Terug naar het menu">&#8592;</button>
+      <b id="lvName">Level 1</b>
+      <span id="world" class="worldname"></span>
+      <span class="grow"></span>
+      <span id="count" class="count">0/0</span>
+      <button id="hintBtn" class="mini" aria-label="Hint">&#128161;</button>
+      <button id="undo" class="mini" aria-label="Zet terug">&#8630;</button>
+      <button id="restart" class="mini" aria-label="Opnieuw">&#8635;</button>
+    </header>
+    <div id="stage"><canvas id="cv" aria-label="Het speelveld"></canvas><div id="banner" class="banner" hidden></div></div>
+    <p class="tip">Veeg of gebruik de pijltjestoetsen</p>
+    <div id="overlay" class="overlay" hidden>
+      <div class="card"><h2 id="ovTitle"></h2><div id="ovBadge" class="badgebox" hidden></div><p id="ovText"></p>
+        <div class="row"><button id="ovMenu" class="big alt">Menu</button><button id="ovRetry" class="big alt">Opnieuw</button><button id="ovNext" class="big">Volgende level</button></div>
+      </div>
+    </div>
+  </section>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

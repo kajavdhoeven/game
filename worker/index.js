@@ -273,6 +273,11 @@ const FALLBACK_GAMES = [{
   tagline: 'Sluip door 25 gebouwen, pak de buit en ontsnap!',
   description: 'Sluip als dief door 25 gebouwen: een huis, een bank, een museum, een politiebureau en nog veel meer. Ontwijk bewakingsrobots, camera\'s, drones en lasers, pak de buit, hack computers, gebruik ladders, trappen en liften en ontsnap voordat de tijd om is. Elk level is moeilijker, met meer opdrachten, een kortere tijd en slimmere bewakers.',
   logo: '/assets/te-un-robber-logo.png', hero: '/assets/te-un-robber-hero.jpg', thumb: '/assets/te-un-robber.jpg', created_at: '2025-10-01T00:00:00Z', controls: [],
+}, {
+  id: 'longteun', title: 'LongTe-Un', category: 'puzzel',
+  tagline: 'Laat de kabouterslang glijden en bedek elk vakje: 100 levels!',
+  description: 'De slang van Te-Un glijdt altijd door tot hij tegen een muur of zijn eigen lijf botst. Bedek elk vakje van het veld om het level te winnen. 100 levels in tien werelden, en elk level is lastiger dan het vorige. Speel ze allemaal uit en verdien de LongTe-Un-badge als profielfoto.',
+  logo: '/assets/longteun-logo.png', hero: '/assets/longteun-hero.jpg', thumb: '/assets/longteun.jpg', created_at: '2025-11-27T00:00:00Z', controls: [],
 }];
 
 const GENRE = (id) => { const t = String(id || 'game'); return t[0].toUpperCase() + t.slice(1); };
