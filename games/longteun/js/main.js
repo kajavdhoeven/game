@@ -230,7 +230,7 @@ window.addEventListener('keydown', (e) => {
   if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
   if (e.code in KEYDIR) { e.preventDefault(); tryMove(KEYDIR[e.code]); return; }
   if (e.code === 'KeyR') { e.preventDefault(); startLevel(cur); }
-  else if ((e.code === 'Enter' || e.code === 'Space') && !$('overlay').hidden) { e.preventDefault(); $('ovNext').click(); }
+  else if ((e.code === 'Enter' || e.code === 'Space') && !$('overlay').hidden) { e.preventDefault(); if (won && !$('ovNext').hidden) $('ovNext').click(); }
   else if (e.code === 'Escape') $('back').click();
 });
 let sw = null;
