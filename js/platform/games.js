@@ -103,9 +103,7 @@ export const DEFAULT_GAMES = [
     controls: [
       ['Pijltjes of W A S D', 'De slang laten glijden'],
       ['Vegen of tikken', 'Op een telefoon: veeg of tik naast de kop'],
-      ['Z', 'Een zet terug'],
       ['R', 'Level opnieuw'],
-      ['H', 'Hint'],
     ],
     logo: '/assets/longteun-logo.png', thumb: '/assets/longteun.jpg', hero: '/assets/longteun-hero.jpg', url: '/games/longteun/',
     published: true, featured: false, created_at: '2025-11-27T00:00:00Z', plays: 0, likes: 0,

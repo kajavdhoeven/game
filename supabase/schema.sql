@@ -347,6 +347,6 @@ values (
   'longteun', 'LongTe-Un', 'puzzel', array['puzzel','arcade'],
   'Laat de kabouterslang glijden en bedek elk vakje: 100 levels!',
   'De slang van Te-Un glijdt altijd door tot hij tegen een muur of zijn eigen lijf botst. Bedek elk vakje van het veld om het level te winnen. 100 levels in tien werelden, van het Kabouterbos tot de Goudberg, en elk level is lastiger dan het vorige. Speel ze allemaal uit en verdien de LongTe-Un-badge als profielfoto.',
-  '[["Pijltjes of W A S D", "De slang laten glijden"], ["Vegen of tikken", "Op een telefoon: veeg of tik naast de kop"], ["Z", "Een zet terug"], ["R", "Level opnieuw"], ["H", "Hint"]]'::jsonb,
+  '[["Pijltjes of W A S D", "De slang laten glijden"], ["Vegen of tikken", "Op een telefoon: veeg of tik naast de kop"], ["R", "Level opnieuw"]]'::jsonb,
   '/assets/longteun.jpg', '/assets/longteun-hero.jpg', '/assets/longteun-logo.png', '/games/longteun/', true, false
 ) on conflict (id) do nothing;

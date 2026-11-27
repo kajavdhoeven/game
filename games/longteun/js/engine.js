@@ -46,19 +46,6 @@ export class Game {
     this.moves++;
     return cells;
   }
-  undo() {
-    const h = this.history.pop();
-    if (!h) return false;
-    for (let k = 0; k < h.len; k++) { this.vis[this.path.pop()] = 0; }
-    this.head = this.path[this.path.length - 1];
-    this.moves--;
-    return true;
-  }
-  // de volgende zet uit de opgeslagen oplossing, als de speler nog op die weg zit
-  hint() {
-    const mine = this.history.map((m) => DIRS[m.dir][2]).join('');
-    if (!this.solution.startsWith(mine)) return null;
-    const next = this.solution[mine.length];
-    return next ? DIRS.findIndex((q) => q[2] === next) : null;
-  }
+  // zit de slang klem? Dan kan hij nergens meer heen terwijl er nog vakjes over zijn
+  get stuck() { return !this.won && [0, 1, 2, 3].every((d) => this.preview(d).length === 0); }
 }

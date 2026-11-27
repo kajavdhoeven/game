@@ -105,8 +105,9 @@ export function drawSnake(g, game, L, pts, dir, t, opts = {}) {
   g.translate(s * 0.05, s * 0.08); g.strokeStyle = 'rgba(0,0,0,.28)'; g.lineWidth = bw + s * 0.1; path(); g.stroke(); g.translate(-s * 0.05, -s * 0.08);
   g.strokeStyle = '#14451e'; g.lineWidth = bw + s * 0.1; path(); g.stroke();
   const win = opts.win;
-  g.strokeStyle = win ? `hsl(${(t * 140) % 360},75%,52%)` : '#4cba4a'; g.lineWidth = bw; path(); g.stroke();
-  g.strokeStyle = win ? `hsl(${(t * 140 + 40) % 360},85%,70%)` : '#97e36a'; g.lineWidth = bw * 0.46; g.translate(0, -bw * 0.12); path(); g.stroke(); g.translate(0, bw * 0.12);
+  const dead = opts.dead;
+  g.strokeStyle = win ? `hsl(${(t * 140) % 360},75%,52%)` : dead ? '#7a8a72' : '#4cba4a'; g.lineWidth = bw; path(); g.stroke();
+  g.strokeStyle = win ? `hsl(${(t * 140 + 40) % 360},85%,70%)` : dead ? '#a8b8a0' : '#97e36a'; g.lineWidth = bw * 0.46; g.translate(0, -bw * 0.12); path(); g.stroke(); g.translate(0, bw * 0.12);
   // schubben: een ruitje bij elk vakje (op de hoek zit het precies in het midden)
   g.fillStyle = 'rgba(20,90,40,.55)';
   for (let i = 1; i < pts.length; i += 1) {
@@ -145,6 +146,7 @@ export function drawHead(g, x, y, s, dir, t, opts = {}) {
   g.fillRect(ox - r * 0.1, gy - r * 0.1, r * 0.2, r * 0.08);
   g.strokeStyle = '#10141c'; g.lineWidth = r * 0.1; g.beginPath(); g.moveTo(ox - r * 0.7, gy - r * 0.08); g.lineTo(ox - r * 0.95, gy - r * 0.15); g.moveTo(ox + r * 0.7, gy - r * 0.08); g.lineTo(ox + r * 0.95, gy - r * 0.15); g.stroke();
   g.fillStyle = 'rgba(255,255,255,.6)'; for (const sg of [-1, 1]) { g.beginPath(); g.ellipse(ox + sg * r * 0.38 - r * 0.1, gy - r * 0.1, r * 0.1, r * 0.05, -0.4, 0, 7); g.fill(); }
+  if (opts.dead) { g.strokeStyle = '#ff5a5a'; g.lineWidth = r * 0.13; g.lineCap = 'round'; for (const sg of [-1, 1]) { const cx = ox + sg * r * 0.38; g.beginPath(); g.moveTo(cx - r * 0.16, gy - r * 0.12); g.lineTo(cx + r * 0.16, gy + r * 0.14); g.moveTo(cx + r * 0.16, gy - r * 0.12); g.lineTo(cx - r * 0.16, gy + r * 0.14); g.stroke(); } }
   // rode kabouterhoed: puntmuts, een beetje scheef, met witte pompon
   const bx = ox, by = oy - r * 0.62, tipx = ox + r * 0.55, tipy = oy - r * 1.95;
   const hat = g.createLinearGradient(bx - r * 0.8, by, tipx, tipy); hat.addColorStop(0, '#9a1a14'); hat.addColorStop(1, '#f0503a');

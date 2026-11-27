@@ -53,7 +53,7 @@ const SFX = {
   slide: (len) => beep(260 + Math.min(len, 8) * 25, 0.12 + Math.min(len, 8) * 0.012, 'triangle', 0.07, 0, 320),
   bump: () => { beep(110, 0.1, 'square', 0.09, 0, -40); },
   nope: () => beep(150, 0.08, 'square', 0.05),
-  undo: () => beep(520, 0.07, 'triangle', 0.06, 0, -180),
+  dead: () => { beep(330, 0.25, 'sawtooth', 0.1, 0, -200); beep(180, 0.45, 'sawtooth', 0.1, 0.22, -120); },
   win: () => [523, 659, 784, 1047, 1319].forEach((f, i) => beep(f, 0.22, 'triangle', 0.11, i * 0.1)),
   badge: () => [784, 988, 1175, 1568, 1976].forEach((f, i) => beep(f, 0.3, 'sine', 0.12, i * 0.13)),
 };
@@ -88,7 +88,7 @@ function show(id) {
 // ---------------------------------------------------------------- spelen
 const canvas = $('cv'), g2 = canvas.getContext('2d');
 let game = null, board = null, L = null, cur = 0, W = 0, H = 0, dpr = 1;
-let anim = null, queued = -1, lastDir = 1, squash = 0, shake = 0, winT = -1, won = false, hint = null;
+let anim = null, queued = -1, lastDir = 1, squash = 0, shake = 0, winT = -1, won = false, dead = false;
 const parts = new Particles();
 
 function resize() {
@@ -101,7 +101,7 @@ window.addEventListener('resize', () => { if (!$('play').hidden) resize(); });
 
 function startLevel(n) {
   cur = n; game = new Game(n);
-  anim = null; queued = -1; winT = -1; won = false; hint = null; squash = 0; shake = 0; parts.p.length = 0;
+  anim = null; queued = -1; winT = -1; won = false; dead = false; squash = 0; shake = 0; parts.p.length = 0;
   lastDir = 1;
   $('overlay').hidden = true;
   $('lvName').textContent = `Level ${n}`; $('world').textContent = worldOf(n).name;
@@ -111,7 +111,6 @@ function startLevel(n) {
 function updateHud() {
   $('count').textContent = `${game.covered}/${game.total}`;
   $('count').classList.toggle('ok', game.won);
-  $('undo').disabled = !game.history.length || !!anim || won;
 }
 function setBanner(text, ms) {
   const el = $('banner'); clearTimeout(setBanner.t);
@@ -122,9 +121,8 @@ function setBanner(text, ms) {
 
 const nowS = () => performance.now() / 1000;
 function tryMove(d) {
-  if (!game || won || $('play').hidden || !$('overlay').hidden) return;
+  if (!game || won || dead || $('play').hidden || !$('overlay').hidden) return;
   if (anim) { queued = d; return; }
-  hint = null;
   const cells = game.move(d);
   if (!cells) { // botsing zonder te bewegen
     SFX.bump(); shake = 0.12; squash = 1; lastDir = d;
@@ -142,9 +140,23 @@ function endAnim() {
   squash = 1; shake = 0.1; SFX.bump();
   updateHud();
   if (game.won) return win();
+  if (game.stuck) return die();
   if (queued >= 0) { const q = queued; queued = -1; tryMove(q); }
 }
 const headPos = () => { const i = game.head; return { x: L.ox + ((i % game.w) + 0.5) * L.s, y: L.oy + (((i / game.w) | 0) + 0.5) * L.s }; };
+
+// de slang zit klem: nergens meer heen terwijl er nog vakjes over zijn
+function die() {
+  dead = true; queued = -1; shake = 0.5; SFX.dead();
+  const hd = headPos();
+  parts.burst(hd.x, hd.y, 28, { speed: 190, life: 0.9, r: L.s * 0.08, colors: ['#ff5a5a', '#8a8a7a', '#e8e4d8', '#ffb03a'], g: 300, star: true });
+  setBanner('Vast!', 900);
+  setTimeout(() => {
+    $('ovTitle').textContent = 'Vastgelopen!';
+    $('ovText').textContent = `De slang kan nergens meer heen. Nog ${game.total - game.covered} vakjes over. Probeer het opnieuw!`;
+    $('ovBadge').hidden = true; $('ovNext').hidden = true; $('overlay').hidden = false;
+  }, 1000);
+}
 
 function win() {
   won = true; winT = nowS();
@@ -163,7 +175,7 @@ function showWin(first, everything) {
   const ov = $('overlay');
   $('ovTitle').textContent = 'Level klaar!';
   $('ovText').textContent = `Je was klaar in ${game.moves} ${game.moves === 1 ? 'zet' : 'zetten'}.`;
-  $('ovBadge').hidden = true;
+  $('ovBadge').hidden = true; $('ovNext').hidden = false;
   const last = cur >= LEVEL_COUNT;
   $('ovNext').textContent = last ? 'Naar het menu' : 'Volgende level';
   if (everything && first) { // het hele spel is uitgespeeld: de badge
@@ -204,14 +216,8 @@ function frame() {
   // bedekte vakjes krijgen een groene gloed
   g.fillStyle = 'rgba(80,200,70,.22)';
   for (const i of game.path) g.fillRect(L.ox + (i % game.w) * L.s, L.oy + ((i / game.w) | 0) * L.s, L.s, L.s);
-  // hint: pijltje naast de kop
-  if (hint !== null && !anim && !won) {
-    const hp = headPos(), d = DIRS[hint], pulse = 0.5 + 0.5 * Math.sin(t * 8);
-    g.save(); g.translate(hp.x + d[0] * L.s * (0.9 + pulse * 0.15), hp.y + d[1] * L.s * (0.9 + pulse * 0.15)); g.rotate(Math.atan2(d[1], d[0]));
-    g.fillStyle = '#ffe27a'; g.strokeStyle = '#3a2a08'; g.lineWidth = 3; g.beginPath(); g.moveTo(L.s * 0.3, 0); g.lineTo(-L.s * 0.2, -L.s * 0.28); g.lineTo(-L.s * 0.2, L.s * 0.28); g.closePath(); g.fill(); g.stroke(); g.restore();
-  }
   const pts = bodyPoints(game, L, anim, t);
-  drawSnake(g, game, L, pts, anim ? anim.dir : lastDir, t, { squash, win: won, tongue: false });
+  drawSnake(g, game, L, pts, anim ? anim.dir : lastDir, t, { squash, win: won, dead, tongue: false });
   parts.draw(g);
   g.restore();
 }
@@ -223,9 +229,7 @@ window.addEventListener('keydown', (e) => {
   if ($('play').hidden || e.ctrlKey || e.metaKey) return;
   if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
   if (e.code in KEYDIR) { e.preventDefault(); tryMove(KEYDIR[e.code]); return; }
-  if (e.code === 'KeyZ' || e.code === 'Backspace') { e.preventDefault(); doUndo(); }
-  else if (e.code === 'KeyR') { e.preventDefault(); startLevel(cur); }
-  else if (e.code === 'KeyH') { e.preventDefault(); doHint(); }
+  if (e.code === 'KeyR') { e.preventDefault(); startLevel(cur); }
   else if ((e.code === 'Enter' || e.code === 'Space') && !$('overlay').hidden) { e.preventDefault(); $('ovNext').click(); }
   else if (e.code === 'Escape') $('back').click();
 });
@@ -249,20 +253,8 @@ canvas.addEventListener('pointerup', (e) => {
 });
 canvas.addEventListener('pointercancel', () => { sw = null; });
 
-function doUndo() {
-  if (!game || anim || won) return;
-  if (game.undo()) { SFX.undo(); lastDir = game.history.length ? game.history[game.history.length - 1].dir : 1; hint = null; updateHud(); }
-}
-function doHint() {
-  if (!game || anim || won) return;
-  const h = game.hint();
-  if (h === null) { toast('Je zit niet meer op de goede weg. Zet een zet terug of begin opnieuw.'); return; }
-  hint = h;
-}
 $('back').onclick = () => { game = null; renderMenu(); show('menu'); };
 $('restart').onclick = () => startLevel(cur);
-$('undo').onclick = doUndo;
-$('hintBtn').onclick = doHint;
 $('ovRetry').onclick = () => startLevel(cur);
 $('ovMenu').onclick = () => $('back').click();
 $('ovNext').onclick = () => { if (cur >= LEVEL_COUNT) $('back').click(); else startLevel(cur + 1); };
@@ -276,8 +268,8 @@ initTutorial({
   id: GAME_ID, title: 'LongTe-Un',
   steps: [
     { icon: '🐍', title: 'De kabouterslang', lines: ['Dit is de slang van Te-Un. Hij glijdt altijd door tot hij tegen een <b>muur</b>, de rand of zijn eigen lijf botst. Je kunt dus niet zelf stoppen.'] },
-    { icon: '👆', title: 'Besturing', lines: ['<b>Veeg</b> over het scherm of tik naast de kop om te sturen. Op een computer gebruik je de <kbd>pijltjes</kbd> of <kbd>W A S D</kbd>. <kbd>Z</kbd> zet een zet terug, <kbd>R</kbd> begint opnieuw, <kbd>H</kbd> geeft een hint.'] },
-    { icon: '🟩', title: 'Bedek alles', lines: ['Je wint als de slang <b>elk vrij vakje</b> heeft bedekt. Je mag nergens twee keer langs. Denk dus vooruit: waar stop je, en waar kom je dan weer uit?'] },
+    { icon: '👆', title: 'Besturing', lines: ['<b>Veeg</b> over het scherm of tik naast de kop om te sturen. Op een computer gebruik je de <kbd>pijltjes</kbd> of <kbd>W A S D</kbd>. <kbd>R</kbd> begint opnieuw. Een zet terugdraaien kan niet!'] },
+    { icon: '🟩', title: 'Bedek alles', lines: ['Je wint als de slang <b>elk vrij vakje</b> heeft bedekt. Je mag nergens twee keer langs. Denk dus vooruit: zit de slang ingebouwd en kan hij nergens meer heen, dan ga je dood en begin je opnieuw.'] },
     { icon: '🏅', title: '100 levels', lines: ['In tien werelden worden de levels steeds groter en lastiger. Speel ze allemaal en verdien de <b>LongTe-Un-badge</b> als profielfoto.'] },
   ],
 });
